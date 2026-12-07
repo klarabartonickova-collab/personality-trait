@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personality Traits Practice Hub (EN ↔ CZ)</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --pos: #059669;
+      --pos-bg: #ecfdf5;
+      --pos-border: #a7f3d0;
+      --neg: #e11d48;
+      --neg-bg: #fff1f2;
+      --neg-border: #fecdd3;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .progress-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 110px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #4f46e5);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .btn-reset-sm {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 2px 4px;
+    }
+
+    .btn-reset-sm:hover {
+      color: var(--neg);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1040px;
+      margin: 22px auto 0;
+      padding: 0 20px;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill-group-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: #cbd5e1;
+      background: #f1f5f9;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .pill.active-pos {
+      background: var(--pos);
+      color: #fff;
+      border-color: var(--pos);
+    }
+
+    .pill.active-neg {
+      background: var(--neg);
+      color: #fff;
+      border-color: var(--neg);
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 820px) {
+      .mode-tabs {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .mode-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Card Container */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-pos {
+      background: var(--pos-bg);
+      color: var(--pos);
+      border: 1px solid var(--pos-border);
+    }
+
+    .badge-neg {
+      background: var(--neg-bg);
+      color: var(--neg);
+      border: 1px solid var(--neg-border);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-pos {
+      background: var(--pos-bg);
+      color: var(--pos);
+      border-color: var(--pos-border);
+    }
+
+    .btn-pos.is-known {
+      background: var(--pos);
+      color: #fff;
+      border-color: var(--pos);
+    }
+
+    .btn-audio {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #c7d2fe;
+      font-size: 1rem;
+    }
+
+    .btn-audio:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* ================= FLASHCARDS ================= */
+    .fc-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .fc-scene {
+      perspective: 1200px;
+      width: 100%;
+      max-width: 580px;
+      height: 290px;
+      margin: 0 auto 20px;
+      cursor: pointer;
+    }
+
+    .fc-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fc-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      border: 2px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.1);
+    }
+
+    .fc-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%);
+      border-color: #c7d2fe;
+    }
+
+    .fc-face-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .fc-word {
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin: auto 0;
+    }
+
+    .fc-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kbd-hint {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: inherit;
+      font-size: 0.75rem;
+    }
+
+    /* ================= QUIZ ================= */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quiz-stats {
+      display: flex;
+      gap: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .stat-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .quiz-prompt-box {
+      text-align: center;
+      padding: 24px 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-prompt-word {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      margin: 10px 0 4px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .quiz-opt.correct {
+      background: var(--pos-bg);
+      border-color: var(--pos);
+      color: #065f46;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--neg-bg);
+      border-color: var(--neg);
+      color: #9f1239;
+    }
+
+    /* ================= MATCHING ================= */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-tile {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .match-tile:hover:not(.matched) {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+
+    .match-tile.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      transform: scale(1.01);
+    }
+
+    .match-tile.matched {
+      border-color: var(--pos-border);
+      background: var(--pos-bg);
+      color: var(--pos);
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .match-tile.wrong-shake {
+      border-color: var(--neg);
+      background: var(--neg-bg);
+      color: var(--neg);
+      animation: shake 0.32s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* ================= TYPING ================= */
+    .type-box {
+      max-width: 540px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .type-input {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      text-align: center;
+      margin: 14px 0;
+      transition: border-color 0.15s;
+    }
+
+    .type-input:focus {
+      border-color: var(--primary);
+    }
+
+    .type-input.is-correct {
+      border-color: var(--pos);
+      background: var(--pos-bg);
+    }
+
+    .type-input.is-wrong {
+      border-color: var(--neg);
+      background: var(--neg-bg);
+    }
+
+    .feedback-banner {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      margin-top: 14px;
+      font-size: 0.94rem;
+    }
+
+    .feedback-ok {
+      background: var(--pos-bg);
+      color: #065f46;
+      border: 1px solid var(--pos-border);
+    }
+
+    .feedback-err {
+      background: var(--neg-bg);
+      color: #9f1239;
+      border: 1px solid var(--neg-border);
+    }
+
+    /* ================= WORD LIST ================= */
+    .search-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-soft);
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    /* ================= SPEAKING / QUESTIONS ================= */
+    .q-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .q-selector-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .q-select-card {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .q-select-card:hover {
+      border-color: #cbd5e1;
+      background: #fff;
+    }
+
+    .q-select-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .q-num {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+
+    .q-hero {
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+      border: 1.5px solid #c7d2fe;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .q-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .q-title {
+      font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .q-cz-hint {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .q-section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .starter-chips, .trait-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .starter-chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .starter-chip:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .trait-chip {
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .trait-chip.pos {
+      border-color: var(--pos-border);
+      background: var(--pos-bg);
+      color: #065f46;
+    }
+
+    .trait-chip.neg {
+      border-color: var(--neg-border);
+      background: var(--neg-bg);
+      color: #9f1239;
+    }
+
+    .trait-chip.used {
+      outline: 2.5px solid var(--primary);
+      font-weight: 800;
+    }
+
+    .trait-chip:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .answer-textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .answer-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .sample-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid var(--pos-border);
+      color: #064e3b;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .sample-box mark {
+      background: #a7f3d0;
+      color: #064e3b;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .add-custom-q {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">PT</div>
+      <div>
+        <h1>Personality Traits Practice</h1>
+        <p>English ↔ Czech Vocabulary &amp; Speaking Hub</p>
+      </div>
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="progress-label" id="progressLabel">0 / 79 Mastered</span>
+      <button class="btn-reset-sm" id="resetProgressBtn" title="Reset all progress">Reset</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Global Filters -->
+  <div class="controls-bar">
+    <div class="pill-group" id="categoryGroup">
+      <span class="pill-group-label">Category:</span>
+      <button class="pill active" data-cat="all">All (79)</button>
+      <button class="pill" data-cat="positive">Positive (39)</button>
+      <button class="pill" data-cat="negative">Negative (40)</button>
+    </div>
+
+    <div class="pill-group" id="directionGroup">
+      <span class="pill-group-label">Direction:</span>
+      <button class="pill active" data-dir="en-cz">EN → CZ</button>
+      <button class="pill" data-dir="cz-en">CZ → EN</button>
+      <button class="pill" data-dir="mixed">Mixed</button>
+    </div>
+  </div>
+
+  <!-- Mode Navigation -->
+  <nav class="mode-tabs" role="tablist">
+    <button class="tab-btn active" data-mode="flashcards">🗂️ Flashcards</button>
+    <button class="tab-btn" data-mode="quiz">🎯 Quiz</button>
+    <button class="tab-btn" data-mode="matching">🧩 Matching</button>
+    <button class="tab-btn" data-mode="typing">⌨️ Typing</button>
+    <button class="tab-btn" data-mode="questions">💬 Questions</button>
+    <button class="tab-btn" data-mode="list">📋 Word List</button>
+  </nav>
+
+  <!-- Dynamic Workspace -->
+  <section class="panel" id="workspace"></section>
+</main>
+
+<script>
+  // Deduplicated vocabulary dataset from user's document (39 Positive + 40 Negative = 79 Traits)
+  const RAW_TRAITS = [
+    // Positive features (39 unique)
+    { en: "Decisive", cz: "rozhodný", type: "positive" },
+    { en: "Reliable", cz: "spolehlivý", type: "positive" },
+    { en: "Obedient", cz: "poslušný", type: "positive" },
+    { en: "Honest", cz: "čestný", type: "positive" },
+    { en: "Joyful", cz: "radostný", type: "positive" },
+    { en: "Well behaved", cz: "slušný, správný", type: "positive" },
+    { en: "Modest", cz: "skromný", type: "positive" },
+    { en: "Agreeable", cz: "příjemný", type: "positive" },
+    { en: "Fearless", cz: "nebojácný", type: "positive" },
+    { en: "Quiet", cz: "tichý, klidný", type: "positive" },
+    { en: "Tolerant", cz: "tolerantní", type: "positive" },
+    { en: "Understanding", cz: "chápavý", type: "positive" },
+    { en: "Hardworking", cz: "pilný, pracovitý", type: "positive" },
+    { en: "Kind", cz: "milý, vlídný", type: "positive" },
+    { en: "Optimistic", cz: "optimistický", type: "positive" },
+    { en: "Clever", cz: "chytrý", type: "positive" },
+    { en: "Fair", cz: "spravedlivý", type: "positive" },
+    { en: "Nice", cz: "hodný, milý", type: "positive" },
+    { en: "Polite", cz: "zdvořilý", type: "positive" },
+    { en: "Friendly", cz: "přátelský", type: "positive" },
+    { en: "Funny", cz: "zábavný", type: "positive" },
+    { en: "Patient", cz: "trpělivý", type: "positive" },
+    { en: "Helpful", cz: "vstřícný", type: "positive" },
+    { en: "Responsible", cz: "odpovědný", type: "positive" },
+    { en: "Serious", cz: "seriózní, vážný", type: "positive" },
+    { en: "Sociable", cz: "společenský", type: "positive" },
+    { en: "Ambitious", cz: "ctižádostivý", type: "positive" },
+    { en: "Cheerful", cz: "veselý, radostný", type: "positive" },
+    { en: "Fit", cz: "zdatný", type: "positive" },
+    { en: "Grateful", cz: "vděčný", type: "positive" },
+    { en: "Generous", cz: "velkorysý", type: "positive" },
+    { en: "Self-assured", cz: "sebevědomý", type: "positive" },
+    { en: "Open-minded", cz: "tolerantní, vnímavý", type: "positive" },
+    { en: "Laid-back", cz: "uvolněný, klidný", type: "positive" },
+    { en: "Strong-willed", cz: "odhodlaný", type: "positive" },
+    { en: "Easy-going", cz: "bezstarostný", type: "positive" },
+    { en: "Level-headed", cz: "vyrovnaný, rozumný", type: "positive" },
+    { en: "Considerate", cz: "ohleduplný, taktní", type: "positive" },
+    { en: "Self-confident", cz: "sebevědomý", type: "positive" },
+
+    // Negative features (40 unique)
+    { en: "Indecisive", cz: "nerozhodný", type: "negative" },
+    { en: "Unreliable", cz: "nespolehlivý", type: "negative" },
+    { en: "Disobedient", cz: "neposlušný", type: "negative" },
+    { en: "Dishonest", cz: "nečestný", type: "negative" },
+    { en: "Narrow-minded", cz: "omezený, přízemní", type: "negative" },
+    { en: "Naughty", cz: "sprostý", type: "negative" },
+    { en: "Conceited", cz: "domýšlivý", type: "negative" },
+    { en: "Moody", cz: "náladový", type: "negative" },
+    { en: "Shy", cz: "plachý, stydlivý", type: "negative" },
+    { en: "Talkative", cz: "upovídaný", type: "negative" },
+    { en: "Intolerant", cz: "netolerantní", type: "negative" },
+    { en: "Stubborn", cz: "tvrdohlavý, neústupný", type: "negative" },
+    { en: "Lazy", cz: "líný", type: "negative" },
+    { en: "Unkind", cz: "nepřívětivý", type: "negative" },
+    { en: "Pessimistic", cz: "negativní", type: "negative" },
+    { en: "Silly", cz: "hloupý, pošetilý", type: "negative" },
+    { en: "Stupid", cz: "hloupý, nesmyslný", type: "negative" },
+    { en: "Unfair", cz: "nečestný", type: "negative" },
+    { en: "Terrible", cz: "strašný, hrozný", type: "negative" },
+    { en: "Rude", cz: "hrubý, nezdvořilý", type: "negative" },
+    { en: "Childish", cz: "dětinský", type: "negative" },
+    { en: "Unfriendly", cz: "nepřátelský", type: "negative" },
+    { en: "Boring", cz: "nudný", type: "negative" },
+    { en: "Impatient", cz: "netrpělivý", type: "negative" },
+    { en: "Reserved", cz: "reservovaný", type: "negative" },
+    { en: "Greedy", cz: "nenasytný, chtivý", type: "negative" },
+    { en: "Phobic", cz: "úzkostný", type: "negative" },
+    { en: "Mean", cz: "lakomý", type: "negative" },
+    { en: "Quarrelsome", cz: "hádavý", type: "negative" },
+    { en: "Always worried", cz: "přehnaně ustaraný", type: "negative" },
+    { en: "Bossy", cz: "panovačný", type: "negative" },
+    { en: "Strict", cz: "přísný", type: "negative" },
+    { en: "Serious (Negative)", cz: "vážný", type: "negative", displayEn: "Serious" },
+    { en: "Impolite", cz: "neslušný, nezdvořilý", type: "negative" },
+    { en: "Self-centred", cz: "sebestředný", type: "negative" },
+    { en: "Big-headed", cz: "namyšlený", type: "negative" },
+    { en: "Bad-tempered", cz: "popudlivý, vzteklý", type: "negative" },
+    { en: "Absent-minded", cz: "roztržitý, roztěkaný", type: "negative" },
+    { en: "Clumsy", cz: "nepraktický, netaktní", type: "negative" },
+    { en: "Self-conscious", cz: "rozpačitý, nesmělý", type: "negative" }
+  ];
+
+  const TRAITS = RAW_TRAITS.map((item, idx) => ({
+    id: idx + 1,
+    en: item.displayEn || item.en,
+    key: item.en,
+    cz: item.cz,
+    type: item.type
+  }));
+
+  const DEFAULT_QUESTIONS = [
+    {
+      id: "q1",
+      en: "What kind of personality should a doctor have?",
+      cz: "Jakou povahu by měl mít lékař?",
+      focusType: "positive",
+      recommended: ["Patient", "Understanding", "Reliable", "Responsible", "Level-headed", "Kind", "Considerate", "Clever", "Hardworking"],
+      starters: [
+        "In my opinion, a good doctor should be...",
+        "Above all, a doctor needs to be... because...",
+        "Patients often feel stressed, so a doctor must be...",
+        "A doctor should never be... or..."
+      ],
+      sample: "In my opinion, a good doctor should be very patient, understanding, and reliable. Because patients are often scared or in pain, a doctor needs to be kind, polite, and considerate. At the same time, they must be level-headed, decisive, and responsible when making difficult medical decisions."
+    },
+    {
+      id: "q2",
+      en: "What traits would you like to develop?",
+      cz: "Jaké vlastnosti bys u sebe chtěl/a rozvíjet?",
+      focusType: "positive",
+      recommended: ["Self-confident", "Decisive", "Strong-willed", "Patient", "Hardworking", "Open-minded", "Optimistic", "Level-headed", "Ambitious"],
+      starters: [
+        "I would really like to become more...",
+        "One trait I want to develop is being...",
+        "Sometimes I struggle with..., so I'd like to be more...",
+        "Being more... would help me at school/work because..."
+      ],
+      sample: "I would really like to become more self-confident and decisive. Sometimes I overthink small choices, so being more level-headed and strong-willed would help me a lot. I also want to be more hardworking and patient when learning new skills."
+    },
+    {
+      id: "q3",
+      en: "What kind of personality should a teacher have?",
+      cz: "Jakou povahu by měl mít učitel?",
+      focusType: "positive",
+      recommended: ["Patient", "Fair", "Understanding", "Friendly", "Funny", "Open-minded", "Helpful", "Tolerant", "Optimistic"],
+      starters: [
+        "I think an ideal teacher should be...",
+        "Students learn best when their teacher is...",
+        "It is important for a teacher to be... rather than...",
+        "A great teacher is someone who is both... and..."
+      ],
+      sample: "I believe an ideal teacher should be patient, fair, and understanding. Students are much more motivated when a teacher is friendly, helpful, and occasionally funny. On the other hand, a teacher shouldn't be too strict, moody, or impatient when someone makes a mistake."
+    },
+    {
+      id: "q4",
+      en: "Which of your personality traits would you like to lose?",
+      cz: "Kterých svých povahových vlastností by ses chtěl/a zbavit?",
+      focusType: "negative",
+      recommended: ["Indecisive", "Impatient", "Lazy", "Shy", "Stubborn", "Always worried", "Absent-minded", "Moody", "Self-conscious"],
+      starters: [
+        "If I could change one thing about myself, I would stop being so...",
+        "Sometimes I can be a bit..., which makes things harder.",
+        "I would like to lose my tendency to be...",
+        "I'm trying to be less... and more..."
+      ],
+      sample: "If I could lose a few negative traits, I would definitely stop being so indecisive and always worried. Sometimes I am also a bit impatient and absent-minded when I have too much work. I'm trying to be less shy and self-conscious around new people too."
+    }
+  ];
+
+  // App State
+  const STORAGE_KEY = "pt_hub_mastered_v1";
+  const DRAFTS_KEY = "pt_hub_q_drafts_v1";
+  const CUSTOM_Q_KEY = "pt_hub_custom_q_v1";
+
+  let state = {
+    category: "all",       // all | positive | negative
+    direction: "en-cz",    // en-cz | cz-en | mixed
+    mode: "flashcards",    // flashcards | quiz | matching | typing | questions | list
+    mastered: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")),
+    qDrafts: JSON.parse(localStorage.getItem(DRAFTS_KEY) || "{}"),
+    customQuestions: JSON.parse(localStorage.getItem(CUSTOM_Q_KEY) || "[]"),
+
+    // Flashcards state
+    fcIndex: 0,
+    fcFlipped: false,
+    fcOrder: [],
+    fcUnmasteredOnly: false,
+
+    // Quiz state
+    quizIndex: 0,
+    quizScore: 0,
+    quizStreak: 0,
+    quizAnswered: false,
+    quizPool: [],
+    quizMissed: [],
+    quizCurrentOptions: [],
+    quizCurrentDir: "en-cz",
+
+    // Matching state
+    matchPairs: [],
+    matchLeft: [],
+    matchRight: [],
+    matchSelectedLeft: null,
+    matchSelectedRight: null,
+    matchMatchedIds: new Set(),
+    matchMoves: 0,
+    matchStartTime: null,
+    matchElapsed: 0,
+    matchTimerId: null,
+
+    // Typing state
+    typeIndex: 0,
+    typeOrder: [],
+    typeChecked: false,
+    typeCorrect: false,
+    typeInputVal: "",
+    typeHintLevel: 0,
+    typeCurrentDir: "en-cz",
+
+    // Questions state
+    activeQuestionId: "q1",
+    qChipFilter: "recommended", // recommended | positive | negative
+    qShowSample: false,
+
+    // List state
+    listSearch: ""
+  };
+
+  function saveMastered() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.mastered]));
+    updateProgressUI();
+  }
+
+  function saveDrafts() {
+    localStorage.setItem(DRAFTS_KEY, JSON.stringify(state.qDrafts));
+  }
+
+  function saveCustomQuestions() {
+    localStorage.setItem(CUSTOM_Q_KEY, JSON.stringify(state.customQuestions));
+  }
+
+  function updateProgressUI() {
+    const total = TRAITS.length;
+    const count = state.mastered.size;
+    const pct = Math.round((count / total) * 100);
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("progressLabel").textContent = `${count} / ${total} Mastered`;
+  }
+
+  function getFilteredTraits() {
+    if (state.category === "all") return [...TRAITS];
+    return TRAITS.filter(t => t.type === state.category);
+  }
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function resolveDirection() {
+    if (state.direction === "mixed") {
+      return Math.random() < 0.5 ? "en-cz" : "cz-en";
+    }
+    return state.direction;
+  }
+
+  function speakEnglish(text, e) {
+    if (e) e.stopPropagation();
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-US";
+    utter.rate = 0.94;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function badgeHTML(type) {
+    return type === "positive"
+      ? `<span class="badge badge-pos">+ Positive</span>`
+      : `<span class="badge badge-neg">− Negative</span>`;
+  }
+
+  // ================= MODE INITIALIZERS =================
+  function initFlashcards(doShuffle = false) {
+    let pool = getFilteredTraits();
+    if (state.fcUnmasteredOnly) {
+      pool = pool.filter(t => !state.mastered.has(t.id));
+    }
+    state.fcOrder = doShuffle ? shuffle(pool) : pool;
+    state.fcIndex = 0;
+    state.fcFlipped = false;
+  }
+
+  function initQuiz(customPool = null) {
+    const pool = customPool || shuffle(getFilteredTraits());
+    state.quizPool = pool;
+    state.quizIndex = 0;
+    state.quizScore = 0;
+    state.quizStreak = 0;
+    state.quizMissed = [];
+    prepareQuizQuestion();
+  }
+
+  function prepareQuizQuestion() {
+    if (state.quizIndex >= state.quizPool.length) return;
+    const current = state.quizPool[state.quizIndex];
+    state.quizAnswered = false;
+    state
